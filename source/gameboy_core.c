@@ -2463,7 +2463,7 @@ void LCDDrawLineMono()
 	u16 win_line;
 	u16 tile;
 	u8  t1, t2, c;
-	u8  count = 0;
+	//u8  count = 0; L//that shit was pissing me off
 
 	if (R_LCDC & LCDC_BG_ENABLE)
 	{
@@ -2592,7 +2592,7 @@ void LCDDrawLineMono()
 			// sprite is on this line
 			if (R_LY + (R_LCDC & LCDC_OBJ_SIZE ? 0 : 8) < OY && R_LY + 16 >= OY)
 			{
-				count++;
+				//count++;
 				if (OX == 0 || OX >= 168)
 					continue;   // but not visible
 
@@ -2656,7 +2656,7 @@ void LCDDrawLineColor()
 	u16 win_line;
 	u16 tile;
 	u8  t1, t2, c;
-	u8  count = 0;
+	//u8  count = 0;
 
 	//if (R_LCDC & LCDC_BG_ENABLE)
 	if (true)
@@ -2866,7 +2866,7 @@ void LCDDrawLineColor()
 			// sprite is on this line
 			if (R_LY + (R_LCDC & LCDC_OBJ_SIZE ? 0 : 8) < OY && R_LY + 16 >= OY)
 			{
-				count++;
+				//count++;
 				if (OX == 0 || OX >= 168)
 					continue;   // but not visible
 
