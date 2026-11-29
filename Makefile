@@ -57,7 +57,7 @@ MAKEFLAGS += -j$(shell nproc) #compiles way faster with that
 #---------------------------------------------------------------------------------
 ARCH	:=	-march=armv6k -mtune=mpcore -mfloat-abi=hard -mtp=soft
 
-CFLAGS	:=	-g -Wall -O2 -Iinclude -mword-relocations \
+CFLAGS	:=	-g -Wall -O3 -Iinclude -mword-relocations \
 			-ffunction-sections -Wno-sequence-point -Wno-char-subscripts\
 			$(ARCH)
 
@@ -174,6 +174,7 @@ endif
 #---------------------------------------------------------------------------------
 all: $(BUILD) $(GFXBUILD) $(DEPSDIR) $(ROMFS_T3XFILES) $(T3XHFILES)
 	@$(MAKE) --no-print-directory -C $(BUILD) -f $(CURDIR)/Makefile
+	@printf "< \033[32mFinished compiling \033[36mbred-editor.3dsx\033[0m! >\n"
 
 $(BUILD):
 	@mkdir -p $@
