@@ -18,20 +18,19 @@ The current version is the `beta0.4.0`, having the following features :
     - Automatic backup of the savefile
 
 
-I fixed many bugs and every feature should work, but it's not perfect and there is probably still bugs so please keep a backup of your savefile before using the tool. 
-New features will be added in the future versions.
+Be aware of save corruption, keep a backup of the save somewhere.
 
 ## Usage :
 Put your savefile in `SD:/3ds/bedit/SAVE.sav`
 
-Install either the CIA of 3DSX executable and run it, then the menu is pretty user-friendly so you can just modify the data as you want. When the apps boots it automatically makes a backup of the savefile at `SD:/3ds/bedit/BACKUP.sav` and you can press **X**+**Y** on the main menu to restore it. 
+Install either the CIA of 3DSX executable and run it, the menu is CLI-only for now though it's meant to be pretty user-friendly. When the apps boots it automatically makes a backup of the savefile at `SD:/3ds/bedit/BACKUP.sav` and you can press **X**+**Y** on the main menu to restore it. 
 
 You can also press SELECT on the main menu to **write all changes to the file**.
 
-## About the emulator
-This save editor have an embed emulator made from [deltabeard's gameboy-c](https://github.com/deltabeard/gameboy-c/) for quick testing, for obvious reasons the ROM file isn't included so you need to place a Pokémon Red/Blue ROM file at `SD:/3ds/bedit/ROM.gb` (versions of any language should work).
+## About the integrated emulator
+This save editor includes an emulator ported from [deltabeard's gameboy-c](https://github.com/deltabeard/gameboy-c/) for quick testing, for *obvious and legal* reasons the ROM file isn't included so you need to place a Pokémon Red/Blue ROM file at `SD:/3ds/bedit/ROM.gb` (versions of any language should work but prefer US releases).
 
-## /Screenshots (click the arrow to see)
+## /Screenshots (click the arrow to expand)
 <details>
    <summary></summary>
   
@@ -49,14 +48,13 @@ This save editor have an embed emulator made from [deltabeard's gameboy-c](https
 </details>
 
 ## Yellow compatibility?
-This save editor is made for the Red/Blue versions, but many offsets for data are the same on Yellow, so it may work too, i haven't tested but if you want to give it a try, go for it!
+This save editor is made for the Red/Blue versions, but some offsets/data structures are the same as on Yellow so it might work too, that wasn't tested but if you wanna try go ahead!
 
 ## Future updates
-I'm still working on the project and in the future i will add the following features :
-
-- Editing data such as PlayerID, and various flags
+Those features might get added later:
+- Editing data such as PlayerID and various flags
 - Editing the data of the Pokémons themselves (that will be funny mmhhhh)
-- Making a system to save/load multiple savefiles
+- Making a system to save/load multiple savefiles slots
 - More features when i will have more ideas
 
 ## Added since last release:
@@ -69,7 +67,7 @@ I'm still working on the project and in the future i will add the following feat
 ## Issues:
 - The embed emulator sometimes runs at 30FPS instead of 60 because of the VBlank intervals
 - The color palette for Pokémon RED is too flashy and not 100% accurate
-- A simple graphical renderer is already implemented but not used yet, such a waste!
+- A very simple framebuffer render engine is already implemented but not used yet, such a waste!
 - Pokémons can became corrupted when saving the file, that's why it's not enabled in this release
 - Moves in the Pokémon viewing menu are still shown as internal IDs and not names
 
@@ -77,4 +75,4 @@ I'm still working on the project and in the future i will add the following feat
 --------------------------------------------
 Thanks to [DevKitPro](https://devkitpro.org/wiki/Getting_Started) for the toolchain and some code, [this GBATemp thread](https://gbatemp.net/threads/cxitool-convert-3dsx-to-cia-directly.440385/) for the tools to make the CIA app, the [libctru examples](https://github.com/devkitPro/3ds-examples) for the uses of some functions, [gameboy-c](https://github.com/deltabeard/gameboy-c/) for the embed emulator code, and [Bulbapedia](https://bulbapedia.bulbagarden.net/wiki/Save_data_structure_(Generation_I)) for the savedata structure info.
 
-License GPLv3. By @AtexBg. June 1 2026.
+License GPLv3. By @AtexBg. 2026.
